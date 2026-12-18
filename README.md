@@ -7,6 +7,10 @@ python3 overlay_demo.py
 python3 -m unittest -v
 ```
 
-The example makes a decision at one tick and applies costs to a fill at a later tick. It reports cash and reserved margin separately, then estimates scenario Expected Shortfall as the average of the specified number of worst losses. The checks exercise the time boundary, a no-trade case and rejection when collateral is insufficient.
+The fixture proposes a short of three futures contracts at tick 1. The target clears the position cap and no-trade band, and the synthetic fill takes place at tick 2. Three fees of 125 cents reduce cash from 200,000 to 199,625 cents. Of that remaining cash, 7,200 cents is reserved as collateral for the open futures position.
 
-The [SMLT team study](https://zabor-crypto.github.io/smlt-pif-research-site/en.html) describes a distinct academic project. This example uses original code and invented inputs. Market evaluation, the academic study's results and broker integration are outside its scope.
+The scenario Expected Shortfall is 8,250 cents, the mean of the two worst post-fill losses (10,000 and 6,500 cents) across four equally weighted synthetic equity and futures shocks. It illustrates tail-loss arithmetic on the chosen stress grid. The checks exercise the time boundary, a no-trade case and rejection when collateral is insufficient.
+
+The [SMLT team study](https://zabor-crypto.github.io/smlt-pif-research-site/en.html) describes the separate academic project. This example uses original code and invented inputs. Market evaluation, the academic study's results and broker integration are outside its scope.
+
+No license has been specified for this repository.
